@@ -1,14 +1,23 @@
 using Microsoft.EntityFrameworkCore;
 using ControleGastos.Api.Data;
+using ControleGastos.Api.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 // builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDBContext> (options => options.UseSqlite("Data Source=controlegastos.db"));
+
+builder.Services.AddScoped<PessoaService>();
+builder.Services.AddScoped<TransacaoService>();
 
 builder.Services.AddCors(options =>
 {
