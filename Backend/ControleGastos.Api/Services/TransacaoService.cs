@@ -63,13 +63,13 @@ public class TransacaoService
             NomePessoa = pessoa.Nome
         };
     }
-    public async Task<TotalGeralDTO> ObterTotal()
+    public async Task<TotalGeralDTO> ObterTotais()
     {
         var pessoas = await _context.Pessoas
             .Include(p => p.Transacoes)
             .ToListAsync();
 
-        var resultado = new TotalGeralDTO;
+        var resultado = new TotalGeralDTO();
 
         foreach (var pessoa in pessoas)
         {
