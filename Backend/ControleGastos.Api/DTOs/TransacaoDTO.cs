@@ -1,3 +1,4 @@
+using ControleGastos.Api.Data;
 using ControleGastos.Api.Models;
 namespace ControleGastos.Api.DTOs;
 
