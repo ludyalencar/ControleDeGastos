@@ -1,6 +1,3 @@
-// Tipos que espelham os DTOs do backend (C#), usados para tipar
-// as respostas da API e os dados dos formulários no front-end.
-
 export interface Pessoa {
   id: number;
   nome: string;
@@ -12,7 +9,6 @@ export interface PessoaCreate {
   idade: number;
 }
 
-// Precisa bater com o enum TipoTransacao do backend (Receita = 0, Despesa = 1)
 export type TipoTransacao = "Receita" | "Despesa";
 
 export interface Transacao {
